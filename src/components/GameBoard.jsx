@@ -1,11 +1,12 @@
 import {Card} from './Card.jsx'
 import {ScoreBoard} from './ScoreBoard.jsx'
 import '../styles/GameBoard.css'
-import { useEffect, useState, useMemo } from 'react';
+import { useEffect, useState, useMemo, useRef } from 'react';
 
 export function GameBoard({images}) {
 
-  let cardsArray = [];
+  // let cardsArray = [];
+  // const [cards, setCards] = useState([]);
  
   function shuffle(arr) {
     let currentIndex = arr.length;
@@ -13,19 +14,42 @@ export function GameBoard({images}) {
 
     while (currentIndex !== 0) {
       randomIndex = Math.floor(Math.random() * currentIndex);
-      randomIndex--;
+      currentIndex--;
       [arr[currentIndex], arr[randomIndex]] = [arr[randomIndex], arr[currentIndex]];
     }
-
+    console.log(arr);
     return arr;
   }
 
-
+  let cardsArray = []
   images.forEach(pair => {
     let newCard = <Card key={pair.name} pair={pair}/>;
     cardsArray.push(newCard);
   })
-  console.table(images);
+  // const masterCards = cardsArray;
+  console.log(cardsArray);
+
+  const [cards, setCards] = useState(() => shuffle(cardsArray));
+  console.log(cards)
+
+
+
+  // useEffect(() => {
+  //   let tempCards = []
+  //   images.forEach(pair => {
+  //     let newCard = <Card key = {pair.name} pair={pair}/>
+  //     tempCards.push(newCard)
+  //   })
+  //   tempCards = shuffle(tempCards);
+  //   setCards(tempCards);
+  // }, [])
+
+
+  // images.forEach(pair => {
+  //   let newCard = <Card key={pair.name} pair={pair}/>;
+  //   cardsArray.push(newCard);
+  // })
+  // console.table(images);
 
   return (
     <div className="gameboard">
@@ -34,7 +58,7 @@ export function GameBoard({images}) {
       </div>
       <ScoreBoard />
       <div className="cards">
-        {cardsArray}
+        {cards}
       </div>
     </div>
   );

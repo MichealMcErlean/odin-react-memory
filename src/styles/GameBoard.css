@@ -15,7 +15,7 @@
 
 .cards {
   display: grid;
-  width: 90vw;
+  width: min(90vw, 1000px);
   grid-template-columns: repeat(auto-fit, minmax(192px, 1fr));
   gap: 30px;
 }

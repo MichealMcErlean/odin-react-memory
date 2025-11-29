@@ -19,7 +19,8 @@ function App() {
     'rowlet',
     'totodile'
   ];}, [])
-  const [images, setImages] = useState([])
+  const [images, setImages] = useState([]);
+  const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
     const fetchImageUrls = async () => {
@@ -47,13 +48,18 @@ function App() {
             url: imageUrl
           });
         });
-        setImages(newImages)
+        setImages(newImages);
+        setIsLoading(false);
       } catch (error) {
         console.log('Error fetching data', error);
       }
     }
     fetchImageUrls();
   }, [names]);
+
+  if (isLoading) {
+    return <h1>Loading...</h1>;
+  }
 
   return (
     <div className="frame">
