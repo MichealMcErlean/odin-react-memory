@@ -1,0 +1,12 @@
+.scoreboard {
+  height: 72px;
+  width: 216px;
+  font-size: 2.4rem;
+  display:flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background-color:antiquewhite;
+  border-radius: 15px;
+  margin: 10px;
+}

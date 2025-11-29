@@ -1,0 +1,56 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  font-size: 10px;
+}
+
+@font-face {
+  font-family: 'story_scriptregular';
+  src: url('./styles/storyscript-regular-webfont.woff2') format('woff2'),
+    url('./styles/storyscript-regular-webfont.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+}
+
+#root {
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h3,
+h4, h5, h6 {
+  font-family: 'story_scriptregular';
+  margin: 1.6rem;
+}
+
+.frame {
+  min-width: 100vw;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  background-image: linear-gradient(green, rgb(0, 80, 0), rgb(0, 32, 0));
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+header {
+  background-color: springgreen;
+  text-align: center;
+  font-size: 4.8rem;
+
+}
+
+footer {
+  background-color: black;
+  color: white;
+}
