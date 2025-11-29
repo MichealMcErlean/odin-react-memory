@@ -55,8 +55,6 @@ function App() {
     fetchImageUrls();
   }, [names]);
 
-  console.table(images);
-
   return (
     <div className="frame">
       <header>
