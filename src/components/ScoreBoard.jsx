@@ -1,11 +1,11 @@
 import '../styles/ScoreBoard.css'
 
-export function ScoreBoard(props) {
+export function ScoreBoard({score, hiScore}) {
 
   return (
     <div className="scoreboard">
-      <p>Current Score: 0</p>
-      <p>High Score: 0</p>
+      <p>Current Score: {score}</p>
+      <p>High Score: {hiScore}</p>
     </div>
   )
 }

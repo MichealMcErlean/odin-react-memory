@@ -38,7 +38,6 @@ function App() {
         }
         
         const data = await Promise.all(responses.map(response => response.json()));
-        console.log(data);
 
         let newImages = []
         data.forEach((datum, index) => {
